@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ink text-paper font-body antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid theme('colors.amber');
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-lg bg-amber px-5 py-3 text-sm font-semibold text-[#211404] transition-transform hover:-translate-y-0.5 hover:bg-[#ffb84f];
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 rounded-lg border border-hairline px-5 py-3 text-sm font-semibold text-paper transition-colors hover:border-paper-dim;
+  }
+  .btn-outline {
+    @apply inline-flex w-full items-center justify-center gap-2 rounded-lg border border-hairline px-5 py-3 text-sm font-semibold text-paper transition-colors hover:border-amber hover:text-amber;
+  }
+  .btn-text {
+    @apply inline-flex items-center gap-2 px-1 py-3 text-sm font-semibold text-paper-dim transition-colors hover:text-amber;
+  }
+  .btn-lg {
+    @apply px-7 py-4 text-base;
+  }
+}
+
+@layer utilities {
+  .eyebrow {
+    @apply font-mono text-[0.78rem] tracking-[0.06em] uppercase text-amber block mb-3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
